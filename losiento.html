@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Perdón 😔</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 35px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 500px;
+        text-align: center;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        animation: aparecer 1.2s ease;
+    }
+
+    @keyframes aparecer {
+        from { transform: scale(0.7); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+        color: #e74c3c;
+        font-size: 32px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #333;
+        min-height: 60px;
+    }
+
+    button {
+        margin: 10px;
+        padding: 12px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .si {
+        background: #2ecc71;
+        color: white;
+    }
+
+    .no {
+        background: #e74c3c;
+        color: white;
+        position: absolute;
+    }
+
+    .corazon {
+        position: absolute;
+        font-size: 24px;
+        animation: flotar 3s linear forwards;
+    }
+
+    @keyframes flotar {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-150px); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Lo siento mucho 💔</h1>
+    <p id="mensaje">
+        Sé que cometí un error y no hay excusa.<br>
+        ¿Me darías una oportunidad para disculparme?
+    </p>
+
+    <button class="si" onclick="aceptar()">Aceptar disculpas 💖</button>
+    <button class="no" id="btnNo" onmouseover="moverNo()">No 😡</button>
+</div>
+
+<script>
+    let mensajes = [
+        "De verdad me importas 🥺",
+        "Prometo mejorar ❤️",
+        "No fue mi intención hacerte daño 😔",
+        "Te debo una disculpa sincera 💌",
+        "No quiero perderte 😢"
+    ];
+
+    let indice = 0;
+
+    function aceptar() {
+        document.getElementById("mensaje").innerHTML =
+            "Gracias por perdonarme 🥹<br>Prometo hacerlo mejor 💕";
+        lanzarCorazones();
+    }
+
+    function moverNo() {
+        const btn = document.getElementById("btnNo");
+        btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+        btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+
+        document.getElementById("mensaje").innerText =
+            mensajes[indice % mensajes.length];
+        indice++;
+    }
+
+    function lanzarCorazones() {
+        for (let i = 0; i < 20; i++) {
+            let corazon = document.createElement("div");
+            corazon.classList.add("corazon");
+            corazon.innerText = "❤️";
+            corazon.style.left = Math.random() * window.innerWidth + "px";
+            corazon.style.top = window.innerHeight + "px";
+            document.body.appendChild(corazon);
+
+            setTimeout(() => corazon.remove(), 3000);
+        }
+    }
+</script>
+
+</body>
+</html>
